@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Санхүүчдийн баяр · 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=Lexend+Zetta:wght@300&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: futuristic, premium, celebratory night for finance people
    IDEA a holographic metal card floating over a living 3D market: the invitation is the card
@@ -34,6 +34,8 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .back{transform:rotateY(180deg);background:linear-gradient(135deg,#0f2226,#08161a);grid-template-rows:auto 1fr auto}
 .bull{position:absolute;right:7%;top:24%;height:50%;width:auto;opacity:.13;pointer-events:none;filter:drop-shadow(0 0 18px rgba(95,242,192,.25))}
 .holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;background:linear-gradient(115deg,transparent 20%,rgba(95,242,192,.55) 36%,rgba(243,201,105,.5) 46%,rgba(120,170,255,.45) 56%,transparent 72%);background-size:250% 250%;background-position:var(--hx,50%) var(--hy,50%)}
+.card:not(.tilting) .holo{animation:sheen 7s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:0% 30%}to{background-position:100% 70%}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px)}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
 .brand{font:700 clamp(13px,2.8vw,15px)/1.2 Unbounded,sans-serif;letter-spacing:.02em}
@@ -62,7 +64,7 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .holder{grid-column:2/4;grid-row:1;align-self:center;padding-bottom:4px;min-width:0;contain:inline-size}
 .tcol{grid-column:2;grid-row:2}
 .lcol{grid-column:3;grid-row:2}
-.emb{font:600 clamp(14px,3.8vw,24px)/1.15 "Roboto Mono",ui-monospace,monospace;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px;color:rgba(255,255,255,.06);text-shadow:-1px -1px 0 rgba(255,255,255,.55),1px 1px 0 rgba(0,0,0,.75),2px 2px 3px rgba(0,0,0,.35)}
+.emb{font:300 clamp(10px,2.5vw,15px)/1.3 "Lexend Zetta","Lexend",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 6px 6px 2px;color:rgba(255,255,255,.14);transform:translate(var(--px,0px),var(--py,0px));text-shadow:calc(-.7px - var(--px,0px)/3) calc(-.7px - var(--py,0px)/3) 0 rgba(255,255,255,.8),.7px .7px 0 rgba(0,0,0,.5),1.4px 1.4px 0 rgba(0,0,0,.4),2.1px 2.1px 0 rgba(0,0,0,.32),2.8px 2.8px 0 rgba(0,0,0,.24),calc(3px + var(--px,0px)) calc(5px + var(--py,0px)) 6px rgba(0,0,0,.5)}
 .val.soon{color:var(--mint)}
 .val.g{color:var(--gold)}
 .tap{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -86,7 +88,7 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--mint);color:#02221a;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;transition:.3s;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:420px){.count{gap:6px}.num{letter-spacing:.06em}}
-@media(prefers-reduced-motion:reduce){.card,.card.tilting{transition:none}.dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.card .holo{animation:none!important}.card,.card.tilting{transition:none}.dot{animation:none}}
 </style>
 </head>
 <body>
@@ -101,12 +103,13 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
         <div class="mid"><h1>Санхүүчдийн баярт урьж байна</h1><div class="num">1204 2026 1900 ZPRK</div></div>
         <div class="bot fbot">
           <div class="dcol"><div class="lab">Огноо</div><div class="mcal" role="img" aria-label="2026 оны 12-р сар, 4-ний Баасан гараг тэмдэглэгдсэн"><div class="mh"><span>12-р сар</span><span>2026</span></div><div class="mg"><i class="w">Да</i><i class="w">Мя</i><i class="w">Лх</i><i class="w">Пү</i><i class="w">Ба</i><i class="w we">Бя</i><i class="w we">Ня</i><i class="o">30</i><i>1</i><i>2</i><i>3</i><i class="on">4</i><i class="we">5</i><i class="we">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="we">12</i><i class="we">13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i class="we">19</i><i class="we">20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i class="we">26</i><i class="we">27</i><i>28</i><i>29</i><i>30</i><i>31</i><i class="o"></i><i class="o"></i><i class="o"></i></div></div></div>
-          <div class="holder"><div class="emb" id="gname">ЭРХЭМ ЗОЧИН</div></div>
+          <div class="holder"><div class="emb" id="gname">DEAR GUEST</div></div>
           <div class="tcol"><div class="lab">Цаг</div><div class="val">19:00</div></div>
           <div class="lcol"><div class="lab">Байршил</div><div class="val soon">Zpark karaoke</div></div>
         </div>
       </div>
       <div class="face back">
+        <div class="holo"></div><div class="grain"></div>
         <div class="stripe"></div>
         <div class="hd"><h2>Эрхэм хүндэт <span id="gname2">зочин</span> танаа,</h2></div>
         <p>Жилийн турш тоо баримт, тайлан, төсөв, эрсдэлийн ард зогссон бүх хамт олноо мэргэжлийн баяраараа нэг дор цуглаж, хамтдаа тэмдэглэхэд урьж байна.</p>
@@ -143,9 +146,9 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
     const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     card.classList.add('tilting');
     card.style.setProperty('--ry',(x*22)+'deg');card.style.setProperty('--rx',(-y*16)+'deg');
-    card.style.setProperty('--hx',(50+x*90)+'%');card.style.setProperty('--hy',(50+y*90)+'%');
+    card.style.setProperty('--hx',(50+x*90)+'%');card.style.setProperty('--px',(x*-3).toFixed(2)+'px');card.style.setProperty('--py',(y*-3).toFixed(2)+'px');card.style.setProperty('--hy',(50+y*90)+'%');
   });
-  stage.addEventListener('pointerleave',()=>{card.classList.remove('tilting');card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg')});
+  stage.addEventListener('pointerleave',()=>{card.classList.remove('tilting');card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg');card.style.setProperty('--px','0px');card.style.setProperty('--py','0px')});
   card.addEventListener('click',()=>{flipped=!flipped;card.classList.remove('tilting');card.classList.toggle('flipped',flipped)});
 
   // countdown to 2026-12-04 19:00 Ulaanbaatar (UTC+8)
@@ -161,12 +164,14 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
   tick();const timer=setInterval(tick,1000);
 
   // guest name: ?g=01 (list below) or ?n=Name
+  const TL={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'ye','ё':'yo','ж':'j','з':'z','и':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','ө':'u','п':'p','р':'r','с':'s','т':'t','у':'u','ү':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'i','ы':'i','ь':'i','э':'e','ю':'yu','я':'ya'};
+  const lat=t=>[...t.toLowerCase()].map(c=>TL[c]??c).join('').toUpperCase();
   const GUESTS={
     // "01":"Э.Өсөхбаяр",
   };
   const qs=new URLSearchParams(location.search);
   let nm=(GUESTS[qs.get('g')]||qs.get('n')||'').trim().slice(0,32);
-  if(nm){$('gname').textContent=nm.toLocaleUpperCase('mn');$('gname2').textContent=nm;document.title='Урилга · '+nm}
+  if(nm){$('gname').textContent=lat(nm);$('gname2').textContent=nm;document.title='Урилга · '+nm}
 
   window.__startScene=()=>{
     if(!window.THREE)return;
