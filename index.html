@@ -47,7 +47,7 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;position:relative}
 .back .bot{justify-content:space-between;gap:10px}
 .lab{font-size:clamp(13px,2.8vw,15px);color:var(--mute);line-height:1.2}
-.val{font:700 clamp(18px,5vw,30px)/1.2 Unbounded,sans-serif;white-space:nowrap}
+.val{font:700 clamp(14px,3.7vw,22px)/1.2 Unbounded,sans-serif;white-space:nowrap}
 .mcal{width:clamp(78px,19vw,100px);background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:clamp(4px,1.2vw,7px);margin-top:3px}
 .mh{display:flex;justify-content:space-between;gap:4px;font:700 clamp(7px,1.7vw,9px)/1.2 Unbounded,sans-serif;color:var(--gold);margin-bottom:2px;white-space:nowrap}
 .mh span+span{color:var(--mute);font-weight:500}
@@ -57,13 +57,12 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .mg i.we{color:#8fd9c2}
 .mg i.o{color:rgba(255,255,255,.28)}
 .mg i.on{background:var(--gold);color:#2a1d00;font-weight:800;box-shadow:0 0 10px rgba(243,201,105,.8);border-radius:4px}
-.fbot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto;column-gap:10px;align-items:end;height:100%}
+.fbot{display:grid;grid-template-columns:auto max-content max-content;grid-template-rows:1fr auto;column-gap:clamp(12px,4vw,36px);justify-content:space-between;align-items:end}
 .dcol{grid-row:1/3}
-.holder{grid-column:2/4;grid-row:1;align-self:center;margin-left:clamp(10px,5vw,44px);padding-bottom:4px}
-.tcol{grid-column:2;grid-row:2;margin-left:clamp(10px,5vw,44px)}
+.holder{grid-column:2/4;grid-row:1;align-self:center;padding-bottom:4px;min-width:0;contain:inline-size}
+.tcol{grid-column:2;grid-row:2}
 .lcol{grid-column:3;grid-row:2}
-.holder .lab{font-size:clamp(9px,2.2vw,12px);margin-bottom:2px}
-.emb{font:600 clamp(13px,3.6vw,23px)/1.15 "Roboto Mono",ui-monospace,monospace;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,#ffffff 0%,#dfe7e5 45%,#a7b4b1 55%,#eef3f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(-1px -1px 0 rgba(255,255,255,.35)) drop-shadow(1px 1.5px 0 rgba(0,0,0,.75))}
+.emb{font:600 clamp(14px,3.8vw,24px)/1.15 "Roboto Mono",ui-monospace,monospace;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px;color:rgba(255,255,255,.06);text-shadow:-1px -1px 0 rgba(255,255,255,.55),1px 1px 0 rgba(0,0,0,.75),2px 2px 3px rgba(0,0,0,.35)}
 .val.soon{color:var(--mint)}
 .val.g{color:var(--gold)}
 .tap{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -102,7 +101,7 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
         <div class="mid"><h1>Санхүүчдийн баярт урьж байна</h1><div class="num">1204 2026 1900 ZPRK</div></div>
         <div class="bot fbot">
           <div class="dcol"><div class="lab">Огноо</div><div class="mcal" role="img" aria-label="2026 оны 12-р сар, 4-ний Баасан гараг тэмдэглэгдсэн"><div class="mh"><span>12-р сар</span><span>2026</span></div><div class="mg"><i class="w">Да</i><i class="w">Мя</i><i class="w">Лх</i><i class="w">Пү</i><i class="w">Ба</i><i class="w we">Бя</i><i class="w we">Ня</i><i class="o">30</i><i>1</i><i>2</i><i>3</i><i class="on">4</i><i class="we">5</i><i class="we">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="we">12</i><i class="we">13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i class="we">19</i><i class="we">20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i class="we">26</i><i class="we">27</i><i>28</i><i>29</i><i>30</i><i>31</i><i class="o"></i><i class="o"></i><i class="o"></i></div></div></div>
-          <div class="holder"><div class="lab">Зочин · Card holder</div><div class="emb" id="gname">ЭРХЭМ ЗОЧИН</div></div>
+          <div class="holder"><div class="emb" id="gname">ЭРХЭМ ЗОЧИН</div></div>
           <div class="tcol"><div class="lab">Цаг</div><div class="val">19:00</div></div>
           <div class="lcol"><div class="lab">Байршил</div><div class="val soon">Zpark karaoke</div></div>
         </div>
