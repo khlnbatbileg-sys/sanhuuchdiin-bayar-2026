@@ -48,8 +48,8 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .num{font:500 clamp(10px,2.3vw,14px)/1 Unbounded,sans-serif;letter-spacing:.1em;color:#d7ebe5;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.6)}
 .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;position:relative}
 .back .bot{justify-content:space-between;gap:10px}
-.lab{font-size:clamp(13px,2.8vw,15px);color:var(--mute);line-height:1.2}
-.val{font:700 clamp(14px,3.7vw,22px)/1.2 Unbounded,sans-serif;white-space:nowrap}
+.lab{font-size:clamp(10px,2.4vw,13px);color:var(--mute);line-height:1.2}
+.val{font:700 clamp(10px,2.9vw,17px)/1.2 Unbounded,sans-serif;white-space:nowrap}
 .mcal{width:clamp(78px,19vw,100px);background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:clamp(4px,1.2vw,7px);margin-top:3px}
 .mh{display:flex;justify-content:space-between;gap:4px;font:700 clamp(7px,1.7vw,9px)/1.2 Unbounded,sans-serif;color:var(--gold);margin-bottom:2px;white-space:nowrap}
 .mh span+span{color:var(--mute);font-weight:500}
@@ -59,11 +59,14 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
 .mg i.we{color:#8fd9c2}
 .mg i.o{color:rgba(255,255,255,.28)}
 .mg i.on{background:var(--gold);color:#2a1d00;font-weight:800;box-shadow:0 0 10px rgba(243,201,105,.8);border-radius:4px}
-.fbot{display:grid;grid-template-columns:auto max-content max-content;grid-template-rows:1fr auto;column-gap:clamp(12px,4vw,36px);justify-content:space-between;align-items:end}
+.fbot{display:grid;grid-template-columns:auto max-content max-content max-content;grid-template-rows:1fr auto;column-gap:clamp(6px,2.2vw,20px);justify-content:start;align-items:end}
 .dcol{grid-row:1/3}
-.holder{grid-column:2/4;grid-row:1;align-self:center;padding-bottom:4px;min-width:0;contain:inline-size}
+.holder{grid-column:2/5;grid-row:1;align-self:center;margin-left:clamp(4px,1.6vw,14px);padding-bottom:4px;min-width:0;contain:inline-size}
 .tcol{grid-column:2;grid-row:2}
 .lcol{grid-column:3;grid-row:2}
+.ccol{grid-column:4;grid-row:2}
+.val.dc{color:var(--gold)}
+.fbot .tcol{margin-left:clamp(4px,1.6vw,14px)}
 .emb{font:300 clamp(10px,2.5vw,15px)/1.3 "Lexend Zetta","Lexend",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 6px 6px 2px;color:rgba(255,255,255,.14);transform:translate(var(--px,0px),var(--py,0px));text-shadow:calc(-.7px - var(--px,0px)/3) calc(-.7px - var(--py,0px)/3) 0 rgba(255,255,255,.8),.7px .7px 0 rgba(0,0,0,.5),1.4px 1.4px 0 rgba(0,0,0,.4),2.1px 2.1px 0 rgba(0,0,0,.32),2.8px 2.8px 0 rgba(0,0,0,.24),calc(3px + var(--px,0px)) calc(5px + var(--py,0px)) 6px rgba(0,0,0,.5)}
 .val.soon{color:var(--mint)}
 .val.g{color:var(--gold)}
@@ -106,6 +109,7 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
           <div class="holder"><div class="emb" id="gname">DEAR GUEST</div></div>
           <div class="tcol"><div class="lab">Цаг</div><div class="val">19:00</div></div>
           <div class="lcol"><div class="lab">Байршил</div><div class="val soon">Zpark karaoke</div></div>
+          <div class="ccol"><div class="lab">Dress code</div><div class="val dc">Гоёлын</div></div>
         </div>
       </div>
       <div class="face back">
@@ -113,7 +117,7 @@ main{position:relative;min-height:100svh;display:grid;align-content:center;justi
         <div class="stripe"></div>
         <div class="hd"><h2>Эрхэм хүндэт <span id="gname2">зочин</span> танаа,</h2></div>
         <p>Жилийн турш тоо баримт, тайлан, төсөв, эрсдэлийн ард зогссон бүх хамт олноо мэргэжлийн баяраараа нэг дор цуглаж, хамтдаа тэмдэглэхийг урьж байна.</p>
-        <div class="bot"><div class="lab">12-р сарын 4, Баасан гараг, 19:00 · Zpark karaoke</div><div class="tap">↺ эргүүлэх</div></div>
+        <div class="bot"><div class="lab">12-р сарын 4, Баасан гараг, 19:00 · Zpark karaoke · Dress code: гоёлын</div><div class="tap">↺ эргүүлэх</div></div>
       </div>
     </button>
   </div>
