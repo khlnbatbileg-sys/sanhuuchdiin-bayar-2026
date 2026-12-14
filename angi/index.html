@@ -125,12 +125,8 @@ h1{margin:0;font:900 clamp(34px,7.4vw,64px)/1.02 Rubik,sans-serif;letter-spacing
     st+=`<path d="M${x.toFixed(1)} 175 C${(x+w).toFixed(1)} ${(175-h*.35).toFixed(1)} ${(x-w).toFixed(1)} ${(175-h*.65).toFixed(1)} ${(x+w*.5).toFixed(1)} ${(175-h).toFixed(1)}" stroke-width="${(3+rnd()*4).toFixed(1)}" style="animation-delay:${(i*.45).toFixed(2)}s"/>`}
   $('steam').innerHTML=st;
 
-  // laughter bubbling out of the pot
-  const words=[['ХА ХА',38,'#fff1dc'],['хаха',28,'#f4b63e'],['ХИ ХИ',24,'#ff8a64'],['ха!',32,'#fff1dc'],['ХАХА',30,'#f4b63e'],['хө хө',22,'#fff1dc'],['ХА!',44,'#ff8a64'],['хи',26,'#f4b63e'],['хахаха',24,'#fff1dc']];
+  // sparkles over the pot
   let lg='';
-  const spots=[[110,150],[300,135],[205,60],[90,75],[325,55],[160,105],[250,170],[340,195],[220,120]];
-  words.forEach(([t,f,c],i)=>{const [x,y]=spots[i],r=((rnd()-.5)*26).toFixed(0),dx=((rnd()-.5)*60).toFixed(0);
-    lg+=`<text class="lg" x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${f}" fill="${c}" text-anchor="middle" style="--r:${r}deg;--dx:${dx}px;animation-delay:${(i*.6).toFixed(2)}s">${t}</text>`});
   for(let i=0;i<14;i++){const x=70+rnd()*260,y=20+rnd()*150,k=3+rnd()*5;
     lg+=`<path class="sp" d="M${x} ${y-k}L${x+k*.3} ${y-k*.3}L${x+k} ${y}L${x+k*.3} ${y+k*.3}L${x} ${y+k}L${x-k*.3} ${y+k*.3}L${x-k} ${y}L${x-k*.3} ${y-k*.3}Z" fill="${i%2?'#f4b63e':'#fff1dc'}" style="animation-delay:${(rnd()*1.6).toFixed(2)}s"/>`}
   $('laughs').innerHTML=lg;
