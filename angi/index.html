@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ангийнхны pre уулзалт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: warm, playful reunion of old classmates before the 10-year anniversary
+   IDEA a steaming hot pot on the table: the steam rising out of it writes "10"
+   PICTURE large split hot pot (chili broth + golden broth), bubbling, chopsticks, steam curling into a big 10
+   COLOUR night burgundy ground, chili red, broth gold, cream
+   TYPE Rubik heavy display + Nunito text
+   LAYOUT one poster screen: title, pot picture, details strip, countdown, map; phone stacks the same order */
+:root{color-scheme:dark;--bg:#1b0908;--bg2:#2a0e0b;--red:#e2321f;--gold:#f4b63e;--cream:#fff1dc;--mute:#e3bfa6;--line:rgba(255,241,220,.16)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);min-height:100%}
+body{margin:0;background:radial-gradient(110% 70% at 50% 30%,#4a140f 0%,var(--bg2) 45%,var(--bg) 100%) fixed;min-height:100%;color:var(--cream);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100svh;display:grid;justify-items:center;align-content:center;gap:clamp(14px,2.4vw,22px);padding:clamp(22px,4vw,44px) max(16px,4vw) 36px;text-align:center}
+.kick{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;color:var(--gold);background:rgba(244,182,62,.08)}
+h1{margin:0;font:900 clamp(34px,7.4vw,64px)/1.02 Rubik,sans-serif;letter-spacing:-.02em;text-wrap:balance;max-width:18ch}
+.sub{margin:0;font-size:clamp(16px,2.2vw,19px);color:var(--mute);max-width:44ch}
+.sub b{color:var(--cream)}
+.dear{margin:0 0 -4px;font-weight:800;color:var(--gold);font-size:18px}
+.pot{width:min(560px,100%);aspect-ratio:4/3;position:relative}
+.pot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.steam path{fill:none;stroke:var(--cream);stroke-linecap:round;opacity:0;animation:rise 4.2s ease-in infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(20px)}25%{opacity:.55}100%{opacity:0;transform:translateY(-60px)}}
+.bub{animation:pop 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1);opacity:.9}}
+.ten{font:900 150px/1 Rubik,sans-serif;fill:var(--cream);opacity:.92;animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{50%{transform:translateY(-6px)}}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(640px,100%);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,241,220,.04)}
+.info div{padding:14px 10px;border-left:1px solid var(--line)}
+.info div:first-child{border-left:0}
+.info span{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.info b{display:block;font:800 clamp(18px,3.4vw,26px)/1.15 Rubik,sans-serif;white-space:nowrap}
+.info small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.info .pl b{white-space:normal;font-size:clamp(16px,2.8vw,22px)}
+.count{display:flex;gap:8px;justify-content:center}
+.count div{min-width:64px;padding:8px 6px;border-radius:14px;background:var(--red);box-shadow:0 8px 18px -8px rgba(226,50,31,.8)}
+.count b{display:block;font:800 26px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;font-weight:700;opacity:.9}
+.live{display:none;font:800 20px Rubik,sans-serif;color:var(--gold)}
+.btn{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--gold);color:#2a1300;font:800 15px Nunito,sans-serif;text-decoration:none;box-shadow:0 10px 24px -10px rgba(244,182,62,.9)}
+.btn:hover{background:#ffc95e}
+.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.note{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:520px){.info{grid-template-columns:1fr 1fr}.info .pl{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.count div{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){.steam path,.bub,.ten{animation:none}.steam path{opacity:.35}}
+</style>
+</head>
+<body>
+<main>
+  <p class="dear" id="dear" hidden></p>
+  <span class="kick">Төгссөний 10 жилийн ой · Pre уулзалт</span>
+  <h1>Ангийнхан минь, уулзацгаая!</h1>
+  <p class="sub">Том ойгоо тэмдэглэхээсээ өмнө нэг халуун тогооны ард цуглаж, дурсамжаа сэргээн, <b>10 жилийн ойн бэлтгэлээ</b> ярилцъя.</p>
+
+  <div class="pot" aria-hidden="true">
+    <svg viewBox="0 0 400 300" id="potsvg">
+      <defs>
+        <radialGradient id="red" cx=".35" cy=".4" r=".8"><stop offset="0" stop-color="#ff5a3a"/><stop offset="1" stop-color="#a5150c"/></radialGradient>
+        <radialGradient id="gold" cx=".65" cy=".4" r=".8"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#c9811c"/></radialGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".45" stop-color="#444"/><stop offset="1" stop-color="#1e1e1e"/></linearGradient>
+        <clipPath id="inner"><ellipse cx="200" cy="208" rx="132" ry="52"/></clipPath>
+      </defs>
+      <text class="ten" x="200" y="128" text-anchor="middle">10</text>
+      <g class="steam" id="steam"></g>
+      <ellipse cx="200" cy="262" rx="176" ry="30" fill="#000" opacity=".35"/>
+      <path d="M44 208 Q44 268 200 272 Q356 268 356 208Z" fill="url(#metal)"/>
+      <ellipse cx="200" cy="208" rx="156" ry="64" fill="#2b2b2b"/>
+      <ellipse cx="200" cy="206" rx="148" ry="59" fill="none" stroke="#bdbdbd" stroke-width="3" opacity=".7"/>
+      <g clip-path="url(#inner)">
+        <rect x="60" y="150" width="290" height="120" fill="url(#gold)"/>
+        <path d="M200 150 C150 185 250 225 200 270 L60 270 L60 150Z" fill="url(#red)"/>
+        <g id="bits"></g>
+      </g>
+      <path d="M200 156 C150 185 250 225 200 260" fill="none" stroke="#d8d8d8" stroke-width="4"/>
+      <ellipse cx="200" cy="208" rx="132" ry="52" fill="none" stroke="#111" stroke-width="2" opacity=".6"/>
+      <rect x="26" y="200" width="26" height="12" rx="6" fill="#3a3a3a"/><rect x="348" y="200" width="26" height="12" rx="6" fill="#3a3a3a"/>
+      <g transform="rotate(-24 300 150)"><rect x="236" y="146" width="168" height="7" rx="3.5" fill="#d9a45a"/><rect x="236" y="146" width="40" height="7" rx="3.5" fill="#8a2b18"/></g>
+      <g transform="rotate(-16 300 160)"><rect x="240" y="160" width="168" height="7" rx="3.5" fill="#c89048"/><rect x="240" y="160" width="40" height="7" rx="3.5" fill="#8a2b18"/></g>
+    </svg>
+  </div>
+
+  <div class="info">
+    <div><span>Огноо</span><b>12.16</b><small>Лхагва гараг</small></div>
+    <div><span>Цаг</span><b>19:30</b><small>оройн</small></div>
+    <div class="pl"><span>Хаана</span><b>The Bull Hot Pot</b><small>Encanto Mall</small></div>
+  </div>
+
+  <div class="count" id="count" aria-live="polite">
+    <div><b id="cd">0</b><span>өдөр</span></div>
+    <div><b id="ch">00</b><span>цаг</span></div>
+    <div><b id="cm">00</b><span>минут</span></div>
+    <div><b id="cs">00</b><span>секунд</span></div>
+  </div>
+  <div class="live" id="live">Уулзалт эхэллээ, тогоо буцалж байна!</div>
+
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Bull+Hot+Pot+Encanto+Mall+Ulaanbaatar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Газрын зураг</a>
+</main>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const NS='http://www.w3.org/2000/svg';
+  let seed=1016;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+  // food and bubbles in the broth
+  const bits=$('bits');let g='';
+  for(let i=0;i<22;i++){const x=80+rnd()*240,y=170+rnd()*80,r=3+rnd()*5,left=x<200+(y-208)*0.4;
+    g+=`<circle class="bub" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${left?'#ff8a64':'#ffe3a1'}" style="animation-delay:${(rnd()*1.8).toFixed(2)}s"/>`}
+  for(let i=0;i<7;i++){const x=90+rnd()*90,y=185+rnd()*55;g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="2.6" fill="#7a0b05" transform="rotate(${(rnd()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+  for(let i=0;i<5;i++){const x=230+rnd()*80,y=180+rnd()*60;g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="12" ry="5" fill="#5f8f3a"/><ellipse cx="${(x+3).toFixed(1)}" cy="${(y-1).toFixed(1)}" rx="5" ry="2" fill="#a9cf72"/>`}
+  for(let i=0;i<4;i++){const x=110+rnd()*180,y=190+rnd()*45;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#f3e6cf"/><circle cx="${x.toFixed(1)}" cy="${(y-2).toFixed(1)}" r="6" fill="#8a5a33" opacity=".85"/>`}
+  bits.innerHTML=g;
+
+  // steam wisps curling up around the 10
+  let st='';
+  for(let i=0;i<9;i++){const x=110+i*22+rnd()*10,h=90+rnd()*60,w=(rnd()-.5)*40;
+    st+=`<path d="M${x.toFixed(1)} 175 C${(x+w).toFixed(1)} ${(175-h*.35).toFixed(1)} ${(x-w).toFixed(1)} ${(175-h*.65).toFixed(1)} ${(x+w*.5).toFixed(1)} ${(175-h).toFixed(1)}" stroke-width="${(3+rnd()*4).toFixed(1)}" style="animation-delay:${(i*.45).toFixed(2)}s"/>`}
+  $('steam').innerHTML=st;
+
+  // optional personal greeting: ?n=Name
+  const nm=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,40);
+  if(nm){const d=$('dear');d.textContent=nm+' минь,';d.hidden=false;document.title='Урилга · '+nm}
+
+  // countdown to 2026-12-16 19:30 Ulaanbaatar (UTC+8)
+  const target=Date.UTC(2026,11,16,11,30,0);
+  const tick=()=>{
+    let s=Math.max(0,Math.floor((target-Date.now())/1000));
+    if(s===0){$('count').style.display='none';$('live').style.display='block';return}
+    $('cd').textContent=Math.floor(s/86400);s%=86400;
+    $('ch').textContent=String(Math.floor(s/3600)).padStart(2,'0');s%=3600;
+    $('cm').textContent=String(Math.floor(s/60)).padStart(2,'0');
+    $('cs').textContent=String(s%60).padStart(2,'0');
+  };
+  tick();const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
