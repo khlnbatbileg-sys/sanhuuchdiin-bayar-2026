@@ -29,8 +29,10 @@ h1{margin:0;font:900 clamp(34px,7.4vw,64px)/1.02 Rubik,sans-serif;letter-spacing
 @keyframes rise{0%{opacity:0;transform:translateY(20px)}25%{opacity:.55}100%{opacity:0;transform:translateY(-60px)}}
 .bub{animation:pop 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pop{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1);opacity:.9}}
-.ten{font:900 150px/1 Rubik,sans-serif;fill:var(--cream);opacity:.92;animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes float{50%{transform:translateY(-6px)}}
+.lg{font-family:Rubik,sans-serif;font-weight:900;opacity:0;animation:laugh 5.4s cubic-bezier(.2,.7,.3,1) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes laugh{0%{opacity:0;transform:translate(0,40px) scale(.5) rotate(var(--r))}15%{opacity:1;transform:translate(calc(var(--dx)*.3),0) scale(1.08) rotate(var(--r))}30%{transform:translate(calc(var(--dx)*.45),-18px) scale(.96) rotate(calc(var(--r)*-1))}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.1) rotate(var(--r))}}
+.sp{animation:twinkle 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
 .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(640px,100%);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,241,220,.04)}
 .info div{padding:14px 10px;border-left:1px solid var(--line)}
 .info div:first-child{border-left:0}
@@ -49,13 +51,12 @@ h1{margin:0;font:900 clamp(34px,7.4vw,64px)/1.02 Rubik,sans-serif;letter-spacing
 .btn svg{width:20px;height:20px}
 .note{margin:0;font-size:14px;color:var(--mute)}
 @media(max-width:520px){.info{grid-template-columns:1fr 1fr}.info .pl{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.count div{min-width:0;flex:1}}
-@media(prefers-reduced-motion:reduce){.steam path,.bub,.ten{animation:none}.steam path{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.steam path,.bub,.lg,.sp{animation:none}.lg{opacity:1}.steam path{opacity:.35}}
 </style>
 </head>
 <body>
 <main>
   <p class="dear" id="dear" hidden></p>
-  <span class="kick">Төгссөний 10 жилийн ой · Pre уулзалт</span>
   <h1>Ангийнхан минь, уулзацгаая!</h1>
   <p class="sub">Том ойгоо тэмдэглэхээсээ өмнө нэг халуун тогооны ард цуглаж, дурсамжаа сэргээн, <b>10 жилийн ойн бэлтгэлээ</b> ярилцъя.</p>
 
@@ -67,7 +68,7 @@ h1{margin:0;font:900 clamp(34px,7.4vw,64px)/1.02 Rubik,sans-serif;letter-spacing
         <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".45" stop-color="#444"/><stop offset="1" stop-color="#1e1e1e"/></linearGradient>
         <clipPath id="inner"><ellipse cx="200" cy="208" rx="132" ry="52"/></clipPath>
       </defs>
-      <text class="ten" x="200" y="128" text-anchor="middle">10</text>
+      <g id="laughs"></g>
       <g class="steam" id="steam"></g>
       <ellipse cx="200" cy="262" rx="176" ry="30" fill="#000" opacity=".35"/>
       <path d="M44 208 Q44 268 200 272 Q356 268 356 208Z" fill="url(#metal)"/>
@@ -123,6 +124,16 @@ h1{margin:0;font:900 clamp(34px,7.4vw,64px)/1.02 Rubik,sans-serif;letter-spacing
   for(let i=0;i<9;i++){const x=110+i*22+rnd()*10,h=90+rnd()*60,w=(rnd()-.5)*40;
     st+=`<path d="M${x.toFixed(1)} 175 C${(x+w).toFixed(1)} ${(175-h*.35).toFixed(1)} ${(x-w).toFixed(1)} ${(175-h*.65).toFixed(1)} ${(x+w*.5).toFixed(1)} ${(175-h).toFixed(1)}" stroke-width="${(3+rnd()*4).toFixed(1)}" style="animation-delay:${(i*.45).toFixed(2)}s"/>`}
   $('steam').innerHTML=st;
+
+  // laughter bubbling out of the pot
+  const words=[['ХА ХА',38,'#fff1dc'],['хаха',28,'#f4b63e'],['ХИ ХИ',24,'#ff8a64'],['ха!',32,'#fff1dc'],['ХАХА',30,'#f4b63e'],['хө хө',22,'#fff1dc'],['ХА!',44,'#ff8a64'],['хи',26,'#f4b63e'],['хахаха',24,'#fff1dc']];
+  let lg='';
+  const spots=[[110,150],[300,135],[205,60],[90,75],[325,55],[160,105],[250,170],[340,195],[220,120]];
+  words.forEach(([t,f,c],i)=>{const [x,y]=spots[i],r=((rnd()-.5)*26).toFixed(0),dx=((rnd()-.5)*60).toFixed(0);
+    lg+=`<text class="lg" x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${f}" fill="${c}" text-anchor="middle" style="--r:${r}deg;--dx:${dx}px;animation-delay:${(i*.6).toFixed(2)}s">${t}</text>`});
+  for(let i=0;i<14;i++){const x=70+rnd()*260,y=20+rnd()*150,k=3+rnd()*5;
+    lg+=`<path class="sp" d="M${x} ${y-k}L${x+k*.3} ${y-k*.3}L${x+k} ${y}L${x+k*.3} ${y+k*.3}L${x} ${y+k}L${x-k*.3} ${y+k*.3}L${x-k} ${y}L${x-k*.3} ${y-k*.3}Z" fill="${i%2?'#f4b63e':'#fff1dc'}" style="animation-delay:${(rnd()*1.6).toFixed(2)}s"/>`}
+  $('laughs').innerHTML=lg;
 
   // optional personal greeting: ?n=Name
   const nm=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,40);
